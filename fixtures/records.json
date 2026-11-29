@@ -1,0 +1,119 @@
+{
+  "panels": [
+    {
+      "id": "A",
+      "family": "X",
+      "fit": 2
+    },
+    {
+      "id": "B",
+      "family": "X",
+      "fit": 2
+    },
+    {
+      "id": "C",
+      "family": "Y",
+      "fit": 1
+    }
+  ],
+  "reading": [
+    {
+      "panel": "A",
+      "kind": "pre",
+      "output": 30,
+      "irradiance": 50,
+      "cap": false
+    },
+    {
+      "panel": "A",
+      "kind": "post",
+      "output": 42,
+      "irradiance": 65,
+      "cap": false
+    },
+    {
+      "panel": "B",
+      "kind": "pre",
+      "output": 33,
+      "irradiance": 50,
+      "cap": false
+    },
+    {
+      "panel": "B",
+      "kind": "post",
+      "output": 41,
+      "irradiance": 65,
+      "cap": true
+    },
+    {
+      "panel": "C",
+      "kind": "post",
+      "output": 44,
+      "irradiance": 65,
+      "cap": false
+    }
+  ],
+  "clean": [
+    {
+      "job": "C7",
+      "panel": "A",
+      "state": "route-complete"
+    },
+    {
+      "job": "C7",
+      "panel": "A",
+      "state": "coverage-read",
+      "actualCoverage": 0.5
+    }
+  ],
+  "visits": {
+    "available": 1,
+    "options": [
+      "pair-B-uncapped",
+      "extra-C"
+    ]
+  },
+  "late": [
+    {
+      "panel": "B",
+      "kind": "post",
+      "output": 40,
+      "irradiance": 65,
+      "cap": false,
+      "matchedWith": {
+        "panel": "A",
+        "window": "post-recheck",
+        "output": 43,
+        "irradiance": 65,
+        "cap": false
+      }
+    }
+  ],
+  "treatment": {
+    "plannedCoverage": 1,
+    "splitRegions": [
+      "upper",
+      "lower"
+    ],
+    "actual": [
+      "upper"
+    ]
+  },
+  "options": [
+    {
+      "id": "pair-B-uncapped",
+      "fixtures": [
+        "A",
+        "B"
+      ],
+      "constraint": "same-window"
+    },
+    {
+      "id": "extra-C",
+      "fixtures": [
+        "C"
+      ],
+      "constraint": "other-family"
+    }
+  ]
+}
