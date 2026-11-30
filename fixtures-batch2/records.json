@@ -1,0 +1,106 @@
+{
+  "panels": [
+    {
+      "id": "D",
+      "family": "X",
+      "fit": 2
+    },
+    {
+      "id": "E",
+      "family": "X",
+      "fit": 2
+    },
+    {
+      "id": "F",
+      "family": "X",
+      "fit": 2
+    },
+    {
+      "id": "G",
+      "family": "Y",
+      "fit": 1
+    }
+  ],
+  "reading": [],
+  "clean": [
+    {
+      "job": "C8",
+      "panel": "D",
+      "state": "route-complete"
+    },
+    {
+      "job": "C8",
+      "panel": "D",
+      "state": "coverage-read",
+      "actualCoverage": 1
+    },
+    {
+      "job": "C9",
+      "panel": "G",
+      "state": "route-complete"
+    }
+  ],
+  "treatment": {
+    "plannedCoverage": 1,
+    "splitRegions": [
+      "upper",
+      "lower"
+    ],
+    "actual": [
+      "upper",
+      "lower"
+    ]
+  },
+  "caps": [
+    {
+      "panel": "F",
+      "window": "post",
+      "from": 6500,
+      "to": 6560,
+      "reason": "inverter-limit-window"
+    }
+  ],
+  "replacements": [
+    {
+      "panel": "F",
+      "windowsBefore": [
+        "post",
+        "recheck"
+      ],
+      "reason": "hotspot-module-swap"
+    }
+  ],
+  "visits": {
+    "available": 1
+  },
+  "options": [
+    {
+      "id": "pair-D-E-recheck",
+      "fixtures": [
+        "D",
+        "E"
+      ],
+      "constraint": "same-window"
+    },
+    {
+      "id": "pair-D-F-recheck",
+      "fixtures": [
+        "D",
+        "F"
+      ],
+      "constraint": "same-window"
+    }
+  ],
+  "scenarioTruth": [
+    {
+      "panel": "D",
+      "lift": 0.8,
+      "expectedCoverage": 1
+    },
+    {
+      "panel": "G",
+      "lift": 0.5,
+      "expectedCoverage": 0
+    }
+  ]
+}
